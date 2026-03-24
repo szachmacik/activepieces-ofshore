@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  activepieces:
+    image: activepieces/activepieces:latest
+    restart: unless-stopped
+    environment:
+      - AP_POSTGRES_DATABASE=activepieces
+      - AP_POSTGRES_HOST=aws-0-eu-central-1.pooler.supabase.com
+      - AP_POSTGRES_PORT=6543
+      - AP_POSTGRES_USERNAME=postgres.blgdhfcosqjzrutncbbr
+      - AP_POSTGRES_PASSWORD=Ofshore2026!!
+      - AP_POSTGRES_USE_SSL=true
+      - AP_ENCRYPTION_KEY=activepieces-secure-key-2026-ofshore-dev
+      - AP_JWT_SECRET=activepieces-jwt-secret-2026-ofshore-secure-production
+      - AP_FRONTEND_URL=https://activepieces.ofshore.dev
+      - AP_WEBHOOK_TIMEOUT_SECONDS=30
+      - AP_TRIGGER_DEFAULT_POLL_INTERVAL=5
+      - AP_EXECUTION_MODE=UNSANDBOXED
+    ports:
+      - "3000:80"
+    labels:
+      - "coolify.managed=true"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/api/v1/flags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
